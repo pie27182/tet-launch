@@ -2,7 +2,7 @@
 """Tet4 Launcher: logs in to a Tet4 server and starts your copy of the original game, as it is.
 
 It needs the folder of the original Hangame Tetris 1.3.4 for assets and runtime files.
-Shared pieces run from a temporary executable in that folder; english.py makes an English copy.
+Shared pieces run from a temporary executable in that folder; english.py and season.py make copies.
 Settings are in %LOCALAPPDATA%\\Tet4 on Windows and in ~/.local/share/tet4 elsewhere.
 """
 import argparse
@@ -70,7 +70,7 @@ def check_game(folder: str) -> Path:
 
 
 def start_string(server: str, account: str, ticket: str, addresses: str) -> str:
-    """What the game is started with (tet4-server's docs/PROTOCOL.md, section 1)."""
+    """What the game is started with (PROTOCOL.md of tet-hgwire, section 1)."""
     fields = {"k22e": "TET4", "k140e": "0015A", "k60e": "Tetris", "k3e": account, "k300e": ticket,
               "k10e": "31", "k11e": "M", "k31e": "0", "k87e": "hgc", "k126e": addresses,
               "k111e": "none", "k37e": "", "p139": "1"}
@@ -418,23 +418,30 @@ def window(settings: dict, secure: bool) -> None:
         else:
             tell(root.destroy)
 
-    def translate() -> None:
+    def change(how: str) -> None:
+        """A changed copy of the game, which is then the one to start."""
         if not fields["game"].get():
             browse()
-        if game := fields["game"].get():
+        folders = [fields["game"].get()]
+        if how == "season" and folders[0]:
+            folders.append(filedialog.askdirectory(title="The folder of the season"))
+        if all(folders):
             enable(False)
-            status.set("Making an English copy of the game. This takes a minute...")
-            threading.Thread(target=make_english, args=(game,), daemon=True).start()
+            status.set("Making a copy of the game. This takes a minute...")
+            threading.Thread(target=make, args=(how, *map(Path, folders)), daemon=True).start()
 
-    def make_english(game: str) -> None:
+    def make(how: str, *folders: Path) -> None:
         """In a thread."""
         try:
-            from .english import make_copy
-            tell(fields["game"].set, str(make_copy(Path(game))))
+            if how == "season":
+                from .season import make_copy
+            else:
+                from .english import make_copy
+            tell(fields["game"].set, str(make_copy(*folders)))
         except Exception as error:          # no Pillow, no room, files that are not the game's
-            tell(fail, f"Could not make the English copy. {error}")
+            tell(fail, f"Could not make the copy. {error}")
         else:
-            tell(status.set, "The English copy is ready. Click Play.")
+            tell(status.set, "The copy is ready. Click Play.")
             tell(enable, True)
 
     def fail(error: str) -> None:
@@ -474,7 +481,10 @@ def window(settings: dict, secure: bool) -> None:
     ttk.Button(buttons, text="Play", command=start).grid(row=0, column=0, padx=4)
     ttk.Button(buttons, text="Keys and speed...", command=lambda: controls_window(
         root, load_controls(Path(fields["game"].get())))).grid(row=0, column=1, padx=4)
-    ttk.Button(buttons, text="Make it English", command=translate).grid(row=0, column=2, padx=4)
+    ttk.Button(buttons, text="Make it English", command=lambda: change("english")).grid(
+        row=0, column=2, padx=4)
+    ttk.Button(buttons, text="Season...", command=lambda: change("season")).grid(
+        row=0, column=3, padx=4)
     enable(True)
     listen()
     root.mainloop()

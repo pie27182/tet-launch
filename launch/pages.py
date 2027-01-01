@@ -1,6 +1,6 @@
 """The web pages that the game opens: Hangame's site had them, to join a guild and to pay.
 
-The game has their addresses from a file (PROTOCOL.md of tet4-server, section 12). This writes one
+The game has their addresses from a file (PROTOCOL.md of tet-hgwire, section 12). This writes one
 with addresses on this computer, and answers there while the game runs.
 """
 import asyncio

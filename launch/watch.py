@@ -1,7 +1,7 @@
 """What a player who sits a game out sees of it: the big field, with what it belongs to.
 
 This Tet4.exe writes its player's field into a file while the player plays, and shows what another
-file has of up to six players (PROTOCOL.md of tet4-server, section 12). Between the two are the
+file has of up to six players (PROTOCOL.md of tet-hgwire, section 12). Between the two are the
 launchers and the server (gate/friends.py of tet-gate).
 """
 import contextlib
