@@ -1,0 +1,69 @@
+name: Release
+
+# Builds Tet4Launcher.exe on Windows. Pushing a tag such as v1.2.0 also publishes it
+# as a GitHub release; a pull request, or a manual run, only builds and tests it (the
+# .exe is kept as the run's artifact).
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[test]"
+      - run: python -m unittest -v
+
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyinstaller==6.22.3 ".[test]"
+      - name: Test the launcher on Windows
+        run: python -m unittest -v
+      - name: Build Tet4Launcher.exe
+        run: python -m PyInstaller --onefile --windowed --collect-all keyring --copy-metadata keyring --add-data launch/english:launch/english --name Tet4Launcher launch/__main__.py
+      - name: Check that the window opens
+        shell: pwsh
+        run: |
+          $launcher = Start-Process dist\Tet4Launcher.exe -PassThru
+          Start-Sleep -Seconds 10
+          if ($launcher.HasExited) { throw "Tet4Launcher.exe exited with code $($launcher.ExitCode)" }
+          Stop-Process -Id $launcher.Id
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tet4Launcher
+          path: dist/Tet4Launcher.exe
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [tests, launcher]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Tet4Launcher
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" Tet4Launcher.exe
+          --title "Tet4 Launcher $GITHUB_REF_NAME"
+          --notes-file .github/release-notes.md --generate-notes

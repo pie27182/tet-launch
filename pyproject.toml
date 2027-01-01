@@ -1,0 +1,21 @@
+[build-system]
+requires = ["flit_core >= 3.4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "tet-launch"
+version = "1"
+description = "Logs in and starts the original client of Hangame Tetris, as it is"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">= 3.10"
+dependencies = ["keyring", "pillow >= 10.1"]
+
+[project.optional-dependencies]
+test = ["tet-gate @ git+https://github.com/pie27182/tet-gate"]
+
+[project.scripts]
+tet-launch = "launch.client:main"
+
+[tool.flit.module]
+name = "launch"
