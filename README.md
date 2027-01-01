@@ -1,7 +1,7 @@
 # tet-launch
 
 실행: the launcher for the original client of Hangame Tetris, `Tet4.exe` 1.3.4. It logs in and starts your copy
-of the game as it is. The game is **not included**: you need its folder, the one with `Tet4.exe`. To play without
+of the game. The game is **not included**: you need its folder, the one with `Tet4.exe`. To play without
 it and without any download, open the address of a server in a browser.
 
 **Here:** what runs on the player's computer beside `Tet4.exe`. **Not here:** changes of the game itself, which stays the
@@ -36,16 +36,19 @@ while you play, friends and whispers come by another; a game that was going on t
 
 ## What it does to the game
 
-Nothing: `Tet4.exe` is started unchanged. In its folder the launcher writes only files that the game looks for by
-itself: `controls.runtime.bin`, your keys, and while you play `social.*.bin`, `observer*.bin` and
-`tet4server….cfg`.
+Your `Tet4.exe` is never changed. In its folder the launcher writes only files that the game looks for by itself:
+`controls.runtime.bin`, your keys, and while you play `social.*.bin`, `observer*.bin` and `tet4server….cfg`; and for
+shared pieces the program that runs.
 
-Three things are only for who wants them, and work on a copy:
+**Shared pieces**, on unless you switch it off, gives all in a room the same pieces, browsers and bots too: in Item and
+No Item without a map, if all in the room can. It runs a temporary copy of `Tet4.exe`, `Tet4-shared-….exe`. Switched off,
+or with `--no-shared-pieces`, `Tet4.exe` itself is started.
+
+Two things are only for who wants them, and work on a copy of the whole game:
 
 - **Season...** lays the pictures and sounds of a [season][seasons] over a copy in a folder beside it, such as
   `…-winter`. `Tet4.exe` in it is the same. To be back, choose the folder of the game again.
 - **Make it English** translates a copy, `…-english`. With a season, too, make it English first.
-- **Shared pieces** gives all in a room the same pieces, browsers and bots too. It runs a temporary copy.
 
 ## The program
 

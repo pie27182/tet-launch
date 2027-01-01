@@ -5,7 +5,7 @@ build-backend = "flit_core.buildapi"
 [project]
 name = "tet-launch"
 version = "1"
-description = "Logs in and starts the original client of Hangame Tetris, as it is"
+description = "Logs in and starts the original client of Hangame Tetris"
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">= 3.10"

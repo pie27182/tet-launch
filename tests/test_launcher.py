@@ -94,10 +94,12 @@ class LauncherTest(unittest.TestCase):
     def test_settings_and_passwords_are_remembered(self):
         self.assertEqual(client.load_settings(),
                          {"server": client.DEFAULT_SERVERS[0], "game": "", "name": "",
-                          "shared_pieces": "0"})
-        client.save("launcher.json", {"server": "10.0.0.2", "name": "alice", "shared_pieces": "1"})
+                          "shared": "1"})
+        client.save("launcher.json", {"server": "10.0.0.2", "name": "alice", "shared_pieces": "0"})
         self.assertEqual(client.load_settings(),
-                         {"server": "10.0.0.2", "game": "", "name": "alice", "shared_pieces": "1"})
+                         {"server": "10.0.0.2", "game": "", "name": "alice", "shared": "1"})
+        client.save("launcher.json", {"shared": "0"})
+        self.assertEqual(client.load_settings()["shared"], "0")
         with mock.patch.object(client, "keyring") as keyring:
             self.assertTrue(client.save_password("Tet4.example", "alice", "secret"))
             keyring.set_password.assert_called_with("Tet4Launcher", "tet4.example:alice", "secret")

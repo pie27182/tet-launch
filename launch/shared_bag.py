@@ -1,10 +1,9 @@
-"""Opt-in 1.3.4 adapter. Patch only a temporary launch copy, never the source EXE."""
+"""1.3.4 adapter. Patch only a temporary launch copy, never the source EXE."""
 
-import hashlib
 import struct
 from pathlib import Path
 
-from .client import ORIGINAL, LaunchError
+from .client import LaunchError, known
 from .english import Program
 
 RECV = 0x45871B                   # after StartOk.Deserialize, before interpreting map cells
@@ -24,7 +23,7 @@ def jump(source: int, target: int, opcode: bytes = b"\xe9") -> bytes:
 
 
 def patch(exe: bytes) -> bytes:
-    if hashlib.sha256(exe).hexdigest() != ORIGINAL:
+    if not known(exe):
         raise LaunchError("Shared pieces require the original Tet4.exe 1.3.4 in this folder.")
 
     program = Program(exe)
