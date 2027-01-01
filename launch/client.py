@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tet4 Launcher: logs in to a Tet4 server and starts your copy of the original game, as it is.
+"""Tet4 Launcher: logs in to a Tet4 server and starts your copy of the original game.
 
 It needs the folder of the original Hangame Tetris 1.3.4 for assets and runtime files.
 Shared pieces run from a temporary executable in that folder; english.py and season.py make copies.
@@ -57,14 +57,18 @@ class NoServer(LaunchError):
 ORIGINAL = "722d91223ae28d89c4740420544fc4f372bf13b41e3bce5a139c793054407b8f"  # Tet4.exe 1.3.4
 
 
+def known(exe: bytes) -> bool:
+    """The original, or its English copy, by the section that english.py adds."""
+    return hashlib.sha256(exe).hexdigest() == ORIGINAL or b".english" in exe[:4096]
+
+
 def check_game(folder: str) -> Path:
     game = Path(folder).expanduser().resolve()
     try:
         exe = (game / "Tet4.exe").read_bytes()
     except OSError:
         raise LaunchError(f"There is no Tet4.exe in {game}. Choose the game's folder.") from None
-    english = b".english" in exe[:4096]         # a section that english.py adds
-    if hashlib.sha256(exe).hexdigest() != ORIGINAL and not english:
+    if not known(exe):
         raise LaunchError(f"The Tet4.exe in {game} is not the one of Hangame Tetris 1.3.4.")
     return game
 
@@ -267,7 +271,8 @@ def save_password(server: str, name: str, password: str) -> bool:
 # ---- The start ----------------------------------------------------------------------------
 
 def load_settings() -> dict[str, str]:
-    settings = {"server": DEFAULT_SERVERS[0], "game": "", "name": "", "shared_pieces": "0"}
+    settings = {"server": DEFAULT_SERVERS[0], "game": "", "name": "", "shared": "1"}
+    # Up to v1.2.0 it was "shared_pieces", off, and written down for all who had played.
     try:
         saved = json.loads((FOLDER / "launcher.json").read_text("utf-8"))
         return {key: str(saved.get(key, value)) for key, value in settings.items()}
@@ -301,7 +306,7 @@ def play(settings: dict, password: str, secure: bool, gender: str = "", report=p
     report("Creating the account..." if gender else "Logging in...")
     request = dict(op="register", gender=gender) if gender else dict(op="login")
     image = None
-    if settings.get("shared_pieces") == "1":
+    if settings["shared"] == "1":
         from .shared_bag import launch_image
         image = launch_image(game)
         request["launcher"] = "tet4-bag-v1"
@@ -383,7 +388,7 @@ def window(settings: dict, secure: bool) -> None:
             entry.focus()
     ttk.Button(frame, text="Browse...", command=browse).grid(row=1, column=2, padx=(6, 0))
     ttk.Checkbutton(frame, text="Shared pieces (compatible online rooms)",
-                    variable=fields["shared_pieces"], onvalue="1", offvalue="0").grid(
+                    variable=fields["shared"], onvalue="1", offvalue="0").grid(
                         row=4, column=0, columnspan=3, sticky="w")
     buttons = ttk.Frame(frame)
     buttons.grid(row=5, column=0, columnspan=3, pady=(12, 6))
@@ -633,12 +638,12 @@ def main() -> int:
     parser.add_argument("--game", metavar="FOLDER", help="the original game")
     parser.add_argument("--name", help="your account")
     parser.add_argument("--shared-pieces", action=argparse.BooleanOptionalAction,
-                        help="join compatible rooms using the common piece queue")
+                        help="the same pieces for all in a room that can (on, unless switched off)")
     options = parser.parse_args()
     given = {key: getattr(options, key) for key in ("server", "game", "name")}
     settings = load_settings()
     if options.shared_pieces is not None:
-        settings["shared_pieces"] = str(int(options.shared_pieces))
+        settings["shared"] = str(int(options.shared_pieces))
     if not options.console:
         window({key: given.get(key) or value for key, value in settings.items()},
                not options.insecure)
