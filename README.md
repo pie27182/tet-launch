@@ -4,6 +4,9 @@
 of the game as it is. The game is **not included**: you need its folder, the one with `Tet4.exe`. To play without
 it and without any download, open the address of a server in a browser.
 
+**Here:** what runs on the player's computer beside `Tet4.exe`. **Not here:** changes of the game itself, which stays the
+measure for all else; servers ([tet-gate]); the browser client ([tet-web]).
+
 ## Play on Windows
 
 1. Download **Tet4Launcher.exe** from the [latest release](https://github.com/pie27182/tet-launch/releases/latest)
@@ -36,9 +39,11 @@ Nothing: `Tet4.exe` is started unchanged. In its folder the launcher writes only
 itself: `controls.runtime.bin`, your keys, and while you play `social.*.bin`, `observer*.bin` and
 `tet4server….cfg`.
 
-Two things are only for who wants them, and work on a copy:
+Three things are only for who wants them, and work on a copy:
 
-- **Make it English** translates a copy of the game in a folder beside it, `…-english`.
+- **Season...** lays the pictures and sounds of a [season][seasons] over a copy in a folder beside it, such as
+  `…-winter`. `Tet4.exe` in it is the same. To be back, choose the folder of the game again.
+- **Make it English** translates a copy, `…-english`. With a season, too, make it English first.
 - **Shared pieces** gives all in a room the same pieces, browsers and bots too. It runs a temporary copy.
 
 ## The program
@@ -49,14 +54,20 @@ Two things are only for who wants them, and work on a copy:
 | `friends.py`, `mailbox.asm` | friends and whispers, between the server and the game |
 | `watch.py` | the fields of others, for who sits a game out |
 | `pages.py` | the web pages that the game opens |
-| `english.py`, `captions.py`, `english/` | the English copy |
+| `season.py` | the copy with a season |
+| `english.py`, `captions.py`, `english/` | the English copy: its words are in `english/` |
 | `shared_bag.py` | shared pieces |
 
-It is the launcher of [tet4-server], and its PROTOCOL.md says what the game wants. Settings are in
-`%LOCALAPPDATA%\Tet4` on Windows and in `~/.local/share/tet4` elsewhere.
+What the game wants is in [PROTOCOL.md][protocol] of tet-hgwire. Settings are in `%LOCALAPPDATA%\Tet4` on Windows and in
+`~/.local/share/tet4` elsewhere.
 
 GitHub builds `Tet4Launcher.exe` for each pull request; a tag such as `v1.0.0` publishes it as a release.
 `python3 -m unittest` needs [tet-gate], and nothing of the game.
 
-[tet4-server]: https://github.com/pie27182/tet4-server
+A part of [tet-pcbang](https://github.com/pie27182/tet-pcbang), which has the map and [the rules for changes][rules].
+
 [tet-gate]: https://github.com/pie27182/tet-gate
+[tet-web]: https://github.com/pie27182/tet-web
+[seasons]: https://github.com/pie27182/tet-art/tree/main/seasons
+[protocol]: https://github.com/pie27182/tet-hgwire/blob/main/PROTOCOL.md
+[rules]: https://github.com/pie27182/tet-pcbang/blob/main/CONTRIBUTING.md

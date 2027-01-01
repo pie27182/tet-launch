@@ -1,7 +1,7 @@
 """Friends and whispers: between the server (gate/friends.py of tet-gate) and the game.
 
 The game leaves both to a messenger of Hangame that is gone, but this Tet4.exe takes another one in
-its place (PROTOCOL.md of tet4-server, section 12): it tells a window what the player does, and
+its place (PROTOCOL.md of tet-hgwire, section 12): it tells a window what the player does, and
 looks into a file for what is new. Two games of one folder share the files, so their launchers take turns.
 """
 import asyncio
