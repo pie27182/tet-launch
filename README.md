@@ -29,6 +29,7 @@ launcher stays in the background until you leave the game, and brings your frien
 
 ## Many servers, one game
 
+The launcher comes with `tet4server.duckdns.org` and `tet2xd.duckdns.org`; another server is typed into the window.
 A server tells the launcher at each login which others have the same accounts. If the one in the window does not
 answer, the launcher takes the next that does, and you have the same name, 내공, TP and things there. If one goes
 while you play, friends and whispers come by another; a game that was going on there is lost.
