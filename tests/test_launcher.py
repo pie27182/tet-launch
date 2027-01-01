@@ -93,7 +93,7 @@ class LauncherTest(unittest.TestCase):
 
     def test_settings_and_passwords_are_remembered(self):
         self.assertEqual(client.load_settings(),
-                         {"server": client.DEFAULT_SERVER, "game": "", "name": "",
+                         {"server": client.DEFAULT_SERVERS[0], "game": "", "name": "",
                           "shared_pieces": "0"})
         client.save("launcher.json", {"server": "10.0.0.2", "name": "alice", "shared_pieces": "1"})
         self.assertEqual(client.load_settings(),
@@ -162,6 +162,11 @@ class LoginTest(PlacesTest):
             self.assertEqual(client.known_servers("a"), ["a"])
         client.save("servers.json", {"a": ["b", "a", "c"]})
         self.assertEqual(client.known_servers("a"), ["a", "b", "c"])
+        first, second = client.DEFAULT_SERVERS          # these are known before the first login
+        self.assertEqual(client.known_servers(first), [first, second])
+        self.assertEqual(client.known_servers(second), [second, first])
+        client.save("servers.json", {first: [first, "c"]})
+        self.assertEqual(client.known_servers(first), [first, "c"])
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ try:
 except ImportError:             # passwords are not remembered then
     keyring = None
 
-DEFAULT_SERVER = "tet4server.duckdns.org"
+DEFAULT_SERVERS = ["tet4server.duckdns.org", "tet2xd.duckdns.org"]      # with the same accounts
 ACCOUNTS_PORT, DIRECTORY_PORT = 10455, 15000        # of every server
 
 WINDOWS = os.name == "nt"
@@ -224,11 +224,12 @@ def request_ticket(server: str, secure: bool, patience: float = 15, **request) -
 
 def known_servers(server: str) -> list[str]:
     """This one, and the others that have the same accounts, as it has told."""
+    others = DEFAULT_SERVERS if server in DEFAULT_SERVERS else []
     try:
-        others = json.loads((FOLDER / "servers.json").read_text("utf-8"))[server]
-        return [server, *(str(other) for other in others if other != server)]
+        others = [*map(str, json.loads((FOLDER / "servers.json").read_text("utf-8"))[server])]
     except (OSError, ValueError, LookupError, TypeError):
-        return [server]
+        pass                    # it has told nothing yet
+    return [server, *(other for other in others if other != server)]
 
 
 def find_server(server: str, secure: bool, **request) -> tuple[list[str], str]:
@@ -266,7 +267,7 @@ def save_password(server: str, name: str, password: str) -> bool:
 # ---- The start ----------------------------------------------------------------------------
 
 def load_settings() -> dict[str, str]:
-    settings = {"server": DEFAULT_SERVER, "game": "", "name": "", "shared_pieces": "0"}
+    settings = {"server": DEFAULT_SERVERS[0], "game": "", "name": "", "shared_pieces": "0"}
     try:
         saved = json.loads((FOLDER / "launcher.json").read_text("utf-8"))
         return {key: str(saved.get(key, value)) for key, value in settings.items()}
