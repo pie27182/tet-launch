@@ -82,13 +82,6 @@ def translate_shop(xml: str, messages: dict, names: dict, descriptions: dict) ->
     return re.sub(r"<Code>(\w+)</Code>.*?(?=<Code>|\Z)", translate, xml, flags=re.DOTALL)
 
 
-def icons(xml: str) -> dict[str, str]:
-    """For each icon the name of its product."""
-    names = read("shop.txt")["names"]
-    return {icon: names.get(code) for code, icon in re.findall(
-        r"<ProductGroup>\s*<Code>\w{4}(\w+)<.*?<IconFile>(\w+)", xml, re.DOTALL)}
-
-
 # ---- Programs ---------------------------------------------------------------------------
 
 class Program:
@@ -222,7 +215,7 @@ def translate(game: Path) -> None:
     file, shop = game / "Tet4/Shop/Data/ShopDataList.xml", read("shop.txt")
     xml = file.read_bytes().decode("cp949")
     file.write_bytes(translate_shop(xml, **shop).encode("cp949"))
-    captions.repaint_all(game, TEXTS / "pictures.txt", icons(xml))
+    captions.repaint_all(game, TEXTS / "pictures.txt")
 
     arriving, = read("arriving.txt", " = ").values()
     arriving = {name: shop["names"][code] for code, name in re.findall(     # emblems and titles

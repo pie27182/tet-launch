@@ -9,7 +9,6 @@ import io
 import itertools
 import re
 import struct
-import textwrap
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import NamedTuple
@@ -240,18 +239,10 @@ def repaint_animation(data: bytes, captions) -> bytes:
     return new + data[end:]
 
 
-def on_two_lines(name: str) -> str:
-    return next("\n".join(lines) for width in range(1, len(name) + 1)
-                if len(lines := textwrap.wrap(name, width, break_long_words=False)) < 3)
-
-
-def repaint_file(name: str, data: bytes, captions: list[Caption], products: dict[str, str]) -> bytes:
-    """A picture or an animation, with those of its folder's captions that are for it. The text "*"
-    stands for the name of the product that has the icon."""
+def repaint_file(name: str, data: bytes, captions: list[Caption]) -> bytes:
+    """A picture or an animation, with those of its folder's captions that are for it."""
     def mine(number: int) -> list[Caption]:
-        return [caption._replace(texts=[on_two_lines(products[name.rpartition(".")[0]])])
-                if caption.texts == ["*"] else caption for caption in captions
-                if fnmatchcase(name, caption.picture)
+        return [caption for caption in captions if fnmatchcase(name, caption.picture)
                 or fnmatchcase(f"{name}/{number}", caption.picture)]
 
     if name.endswith(".hsv"):
@@ -259,9 +250,9 @@ def repaint_file(name: str, data: bytes, captions: list[Caption], products: dict
     return repaint(data, mine) if mine(0) else data
 
 
-def repaint_all(game: Path, texts: Path, products: dict[str, str]) -> None:
+def repaint_all(game: Path, texts: Path) -> None:
     for folder, captions in read_captions(texts).items():
         for file in filter(Path.is_file, (game / folder).iterdir()):
             data = file.read_bytes()
-            if (new := repaint_file(file.name, data, captions, products)) != data:
+            if (new := repaint_file(file.name, data, captions)) != data:
                 file.write_bytes(new)

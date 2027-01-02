@@ -140,9 +140,9 @@ class CaptionsTest(unittest.TestCase):
     def test_a_file(self):
         file = io.BytesIO()
         self.old.save(file, "PNG")
-        old, name = file.getvalue(), [captions.Caption("Icon*.png", 1, 1, (0, 0, 80, 20), "", 0, ["*"])]
-        self.assertEqual(captions.repaint_file("Button.png", old, name, {}), old)
-        new = captions.repaint_file("IconHold.png", old, name, {"IconHold": "Hold"})
+        old, name = file.getvalue(), [captions.Caption("Icon*.png", 1, 1, (0, 0, 80, 20), "", 0, ["Hold"])]
+        self.assertEqual(captions.repaint_file("Button.png", old, name), old)
+        new = captions.repaint_file("IconHold.png", old, name)
         self.assertNotEqual(new, old)
         self.assertEqual(Image.open(io.BytesIO(new)).size, self.old.size)
 
