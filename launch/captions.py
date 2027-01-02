@@ -245,17 +245,23 @@ def on_two_lines(name: str) -> str:
                 if len(lines := textwrap.wrap(name, width, break_long_words=False)) < 3)
 
 
-def repaint_all(game: Path, texts: Path, products: dict[str, str]) -> None:
-    """The text "*" stands for the name of the product that has the icon."""
-    for folder, captions in read_captions(texts).items():
-        for file in (game / folder).iterdir():
-            def mine(number: int) -> list[Caption]:
-                return [caption._replace(texts=[on_two_lines(products[file.stem])])
-                        if caption.texts == ["*"] else caption for caption in captions
-                        if fnmatchcase(file.name, caption.picture)
-                        or fnmatchcase(f"{file.name}/{number}", caption.picture)]
+def repaint_file(name: str, data: bytes, captions: list[Caption], products: dict[str, str]) -> bytes:
+    """A picture or an animation, with those of its folder's captions that are for it. The text "*"
+    stands for the name of the product that has the icon."""
+    def mine(number: int) -> list[Caption]:
+        return [caption._replace(texts=[on_two_lines(products[name.rpartition(".")[0]])])
+                if caption.texts == ["*"] else caption for caption in captions
+                if fnmatchcase(name, caption.picture)
+                or fnmatchcase(f"{name}/{number}", caption.picture)]
 
-            if file.suffix == ".hsv":
-                file.write_bytes(repaint_animation(file.read_bytes(), mine))
-            elif mine(0):
-                file.write_bytes(repaint(file.read_bytes(), mine))
+    if name.endswith(".hsv"):
+        return repaint_animation(data, mine)
+    return repaint(data, mine) if mine(0) else data
+
+
+def repaint_all(game: Path, texts: Path, products: dict[str, str]) -> None:
+    for folder, captions in read_captions(texts).items():
+        for file in filter(Path.is_file, (game / folder).iterdir()):
+            data = file.read_bytes()
+            if (new := repaint_file(file.name, data, captions, products)) != data:
+                file.write_bytes(new)

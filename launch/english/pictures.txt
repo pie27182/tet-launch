@@ -484,7 +484,7 @@ BOSSMAN.png 1 30,42,215,62 <can choose the map.
 BtnConfirm.png 4 8,6,65,22 OK
 btn_invite.png 4 5,6,49,25 Invite
 btn_self.png 4 20,15,130,44 Practice
-btn_start.png 4 20,14,130,38 Start
+btn_start.png 4 20,14,130,38 @18 Start
 cancel_txt.png 1 0,0,318,19#00000000 Too few players: the game does not count.
 ending_back.png 1 24,28,79,43 @10 <Speed
 ending_back.png 1 24,50,79,65 @10 <Attack
@@ -527,7 +527,7 @@ itemlist.png 1x24 91,11,219,27 @10 <adds one line|adds two lines|bomb in the nex
 |stops an item|ends an item's effect|makes an item stronger|item for the whole team|
 itemlist.png 1 29,900,219,916 @10 <~: use any item   T: drop the item
 itemlist.png 1 29,916,219,933 @10 <Tab: change the order of the items
-keysetting_back.png 1 48,18,200,34 <Reverse rotation
+keysetting_back.png 1 48,18,126,34 @10 <Reverse turns
 keysetting_back.png 1 16,49,120,62- <Keypad
 keysetting_back.png 1 60,76,82,92 <type
 keysetting_back.png 1 117,76,139,92 <type
@@ -595,6 +595,10 @@ TET_underbtn_out.png 4 8,6,82,26 Leave
 TET_underbtn_spectator.png 4 8,6,82,26 Watch
 TET_underbtn_stop.png 4 8,6,82,26 Stop
 selfexeani.hsv/* 1 37,10,91,38 Practice
+pc?plus.hsv/0 1 0,0,51,36#00000000 PC+
+pc?plus.hsv/1 1 0,0,51,23+#00000000 PC+
+pc?plus.hsv/2 1 0,27,51,45#00000000 PC+
+pc?plus.hsv/3 1 0,0,51,28#00000000 PC+
 plusplus.hsv/0 1 0,0,54,22#00000000 Plus+
 plusplus.hsv/1 1 0,27,54,44#00000000 Plus+
 plusplus.hsv/2 1 0,0,54,28#00000000 Plus+
@@ -720,6 +724,14 @@ ef_endingpop.hsv/1 1 0,0,98,33#00000000 The record
 ef_endingpop.hsv/1 1 98,0,139,33#00000000 stands
 ef_endingpop.hsv/7 1 0,0,42,25#00000000 set!
 ef_endingpop.hsv/8 1 0,0,39,31#00000000 stands
+
+[Tet4/Images/timeservice]
+eventeffect_1.hsv/[6789] 1 30,6,88,25 Time bonus
+eventeffect_1.hsv/1[01] 1 30,6,88,25 Time bonus
+eventeffect_1.hsv/[678] 1 109,6,140,25 won!
+eventeffect_1.hsv/9 1 117,6,146,25 won!
+eventeffect_1.hsv/1[01] 1 117,6,146,25 won!
+eventeffect_2.hsv/6 1 44,6,103,25 Rating item
 
 [Tet4/Images/levelup]
 level_notice_popup.png 1 20,8,120,26 <Notice

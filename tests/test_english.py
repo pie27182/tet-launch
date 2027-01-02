@@ -137,6 +137,15 @@ class CaptionsTest(unittest.TestCase):
             for channel in ImageChops.difference(new, plain).split():
                 self.assertLess(channel.getextrema()[1], 3)
 
+    def test_a_file(self):
+        file = io.BytesIO()
+        self.old.save(file, "PNG")
+        old, name = file.getvalue(), [captions.Caption("Icon*.png", 1, 1, (0, 0, 80, 20), "", 0, ["*"])]
+        self.assertEqual(captions.repaint_file("Button.png", old, name, {}), old)
+        new = captions.repaint_file("IconHold.png", old, name, {"IconHold": "Hold"})
+        self.assertNotEqual(new, old)
+        self.assertEqual(Image.open(io.BytesIO(new)).size, self.old.size)
+
     def test_an_animation(self):
         file = io.BytesIO()
         self.old.save(file, "PNG")
