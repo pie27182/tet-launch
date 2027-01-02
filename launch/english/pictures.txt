@@ -9,8 +9,9 @@
 #                    this colour, #00000000: with none. These are rarely needed.
 # @12                The size of the letters, if it is not that of the old ones. Long texts get smaller.
 # Room list|Arenas   The texts share the cells. A line that begins with "|" goes on with them. "\n"
-#                    begins a new line, "<" in front puts it to the left, "*" is the name of the shop's
-#                    product with this icon. No text: only wiped.
+#                    begins a new line, "<" in front puts it to the left. No text: only wiped.
+#
+# The icons of the shop's items stay as they are, also where others show them: their names are beside them.
 
 [Tet4/Tet4Channel/images/Button]
 btn_nick_option.png 4 21,4,85,17 Nickname
@@ -484,7 +485,7 @@ BOSSMAN.png 1 30,42,215,62 <can choose the map.
 BtnConfirm.png 4 8,6,65,22 OK
 btn_invite.png 4 5,6,49,25 Invite
 btn_self.png 4 20,15,130,44 Practice
-btn_start.png 4 20,14,130,38 Start
+btn_start.png 4 20,14,130,38 @18 Start
 cancel_txt.png 1 0,0,318,19#00000000 Too few players: the game does not count.
 ending_back.png 1 24,28,79,43 @10 <Speed
 ending_back.png 1 24,50,79,65 @10 <Attack
@@ -527,7 +528,7 @@ itemlist.png 1x24 91,11,219,27 @10 <adds one line|adds two lines|bomb in the nex
 |stops an item|ends an item's effect|makes an item stronger|item for the whole team|
 itemlist.png 1 29,900,219,916 @10 <~: use any item   T: drop the item
 itemlist.png 1 29,916,219,933 @10 <Tab: change the order of the items
-keysetting_back.png 1 48,18,200,34 <Reverse rotation
+keysetting_back.png 1 48,18,126,34 @10 <Reverse turns
 keysetting_back.png 1 16,49,120,62- <Keypad
 keysetting_back.png 1 60,76,82,92 <type
 keysetting_back.png 1 117,76,139,92 <type
@@ -595,6 +596,10 @@ TET_underbtn_out.png 4 8,6,82,26 Leave
 TET_underbtn_spectator.png 4 8,6,82,26 Watch
 TET_underbtn_stop.png 4 8,6,82,26 Stop
 selfexeani.hsv/* 1 37,10,91,38 Practice
+pc?plus.hsv/0 1 0,0,51,36#00000000 PC+
+pc?plus.hsv/1 1 0,0,51,23+#00000000 PC+
+pc?plus.hsv/2 1 0,27,51,45#00000000 PC+
+pc?plus.hsv/3 1 0,0,51,28#00000000 PC+
 plusplus.hsv/0 1 0,0,54,22#00000000 Plus+
 plusplus.hsv/1 1 0,27,54,44#00000000 Plus+
 plusplus.hsv/2 1 0,0,54,28#00000000 Plus+
@@ -720,6 +725,14 @@ ef_endingpop.hsv/1 1 0,0,98,33#00000000 The record
 ef_endingpop.hsv/1 1 98,0,139,33#00000000 stands
 ef_endingpop.hsv/7 1 0,0,42,25#00000000 set!
 ef_endingpop.hsv/8 1 0,0,39,31#00000000 stands
+
+[Tet4/Images/timeservice]
+eventeffect_1.hsv/[6789] 1 30,6,88,25 Time bonus
+eventeffect_1.hsv/1[01] 1 30,6,88,25 Time bonus
+eventeffect_1.hsv/[678] 1 109,6,140,25 won!
+eventeffect_1.hsv/9 1 117,6,146,25 won!
+eventeffect_1.hsv/1[01] 1 117,6,146,25 won!
+eventeffect_2.hsv/6 1 44,6,103,25 Rating item
 
 [Tet4/Images/levelup]
 level_notice_popup.png 1 20,8,120,26 <Notice
@@ -867,8 +880,6 @@ SendResult_Bg.png 1 192,49,230,65 <  gets
 SendResult_Bg.png 1 90,64,245,80 the gift you sent.
 
 [Tet4/Shop/MyItem]
-MyItem_AutoPayItem_BtnIcon_FreeClub.gif 1 25,28,63,46- @14 Free
-MyItem_AutoPayItem_BtnIcon_RoyalClub.gif 1 25,28,63,46- @14 Royal
 MyItem_AutoPayItem_DetailInfo.png 1 5,0,91,13#00000000 @11 <Club:
 MyItem_AutoPayItem_DetailInfo.png 1 5,23,91,37#00000000 @11 <Next payment:
 MyItem_AutoPayItem_DetailInfo.png 1 5,47,91,59#00000000 @11 <Next price:
@@ -886,13 +897,11 @@ MyItem_Bg.png 1 806,274,881,291 <Hammers:
 MyItem_Btn_CancelWithdraw.PNG 4 2,3,88,18 @11 Stay in the club
 MyItem_Btn_ChangePayMethod.png 4 2,3,88,18 @11 Payment
 MyItem_Btn_EmblemList.png 4 4,2,110,17 @11 Emblems and titles
-MyItem_Btn_FreeClubJoin.PNG 4 67,40,102,58- @14 Free
 MyItem_Btn_FreeClubJoin.PNG 4 30,94,140,112 Free Club
 MyItem_Btn_FreeClubJoin.PNG 4 8,111,161,128 @10.5 5,500 TP (30 days, auto)
 MyItem_Btn_HappyCube.png 4 6,3,75,18 Open a cube
 MyItem_Btn_Prepay.png 4 2,1,56,15 My credit
 MyItem_Btn_ReserveWithdraw.PNG 4 2,3,88,18 @11 Leave the club
-MyItem_Btn_RoyalClubJoin.PNG 4 67,40,102,58- @14 Royal
 MyItem_Btn_RoyalClubJoin.PNG 4 30,94,140,112 Royal Club
 MyItem_Btn_RoyalClubJoin.PNG 4 8,111,161,128 @10.5 9,900 TP (30 days, auto)
 MyItem_Btn_Upgrade_RoyalClub.PNG 4 10,9,100,42- Change to the\nRoyal Club
@@ -924,25 +933,6 @@ MyItem_TabBtn_AutoPayItemList.png 8 6,8,85,25 Club
 MyItem_TabBtn_CouponList.png 8 6,8,85,25 Coupons
 MyItem_TabBtn_GiftList.png 8 6,8,85,25 Gift box
 MyItem_TabBtn_MyItemList.png 8 6,8,85,25 My items
-
-[Tet4/Shop/Icons]
-ChangeNick.gif 1 21,28,64,52#FFA3D0+ @15 Nick
-Eraser.gif 1 26,18,62,39#fff6c4- @17 <2 W
-Eraser.gif 1 26,41,52,61#fff6c4- @17 <1 L
-Emblem39.gif 1 37,39,51,51
-Emblem39.gif 1 28,51,61,64 Prize
-Emblem39_S.gif 1 16,21,27,29
-Emblem39_S.gif 1 12,29,32,39 Prize
-Emblem40.gif 1 27,46,61,61 Prize
-Emblem40_S.gif 1 11,25,33,37 Prize
-Free.gif 1 25,28,63,46- @14 Free
-Free_S.gif 1 3,6,41,24#00000000- @14 Free
-Royal.gif 1 25,28,63,46- @14 Royal
-Royal_S.gif 1 3,6,41,24#00000000- @14 Royal
-Title.gif 1 8,20,79,62-= @14 10,000\nwins
-Title[034]*.gif 1 9,20,78,58#8548d3+= @12 *
-Title1[!2].gif 1 9,20,78,58#8548d3+= @12 *
-Title[25]*.gif 1 9,27,78,58#8548d3+= @12 *
 
 [Tet4/Shop/Banner]
 Banner_MyItem.PNG 1 90,20,240,48 Tetris: Season 2

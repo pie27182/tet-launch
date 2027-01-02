@@ -215,9 +215,7 @@ def translate(game: Path) -> None:
     file, shop = game / "Tet4/Shop/Data/ShopDataList.xml", read("shop.txt")
     xml = file.read_bytes().decode("cp949")
     file.write_bytes(translate_shop(xml, **shop).encode("cp949"))
-    icons = {icon: shop["names"].get(code) for code, icon in re.findall(
-        r"<ProductGroup>\s*<Code>\w{4}(\w+)<.*?<IconFile>(\w+)", xml, re.DOTALL)}
-    captions.repaint_all(game, TEXTS / "pictures.txt", icons)
+    captions.repaint_all(game, TEXTS / "pictures.txt")
 
     arriving, = read("arriving.txt", " = ").values()
     arriving = {name: shop["names"][code] for code, name in re.findall(     # emblems and titles
